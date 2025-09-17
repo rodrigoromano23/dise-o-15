@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmar Invitación</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <!--<div id="introVideo">
+    <video autoplay muted playsinline id="videoIntro">
+      <source src="/VI15S-new.mp4" type="video/mp4">
+    </video>
+  </div>-->
+
+  <div class="container">
+    <header>
+      <div class="imagenes">
+        <img src="/celi.png" alt="Imagen 1">
+        <img src="/m.png" alt="Imagen 2">
+      </div>
+
+      <p class="p"><em>
+        Quiero decirles <br> "Su presencia es el regalo más grande que podrías darme, porque compartir este momento juntos hará que sea aún más especial e inolvidable."
+      </em></p>
+
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <img src="/11deoc.png" alt="Calendario" style="width: 200px;">
+        <div id="countdown" style="background-color:#000;color:#fff;padding:20px 30px;border-radius:15px;font-size:1.5rem;text-align:center;min-width:220px;">Cargando...</div>
+      </div>
+
+      <div class="vest">
+        <img src="V.png" width="460px">
+        <div class="vest-imgs">
+          <img src="/mujere.png" alt="Vestimenta Mujer">
+          <img src="/HOMRPNG.png" alt="Vestimenta Hombre">
+        </div>
+      </div>
+    </header>
+
+    <div class="lugar">
+      <img src="CEM.png" width="10px" alt="Salón de Complejo Esmeralda">
+      <a href="https://www.google.com/maps/dir//K4707+San+Isidro,+Catamarca" target="_blank">Ver en Google Maps</a>
+    </div>
+
+    <div>
+      <p class="p">
+        Si deseas un regalo adicional (opcional) te dejo mi alias: <span class="V">hluchii</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Confirmar asistencia</h2>
+      <form method="POST" action="/confirmar" onsubmit="return validarFormulario()">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <p><i>Cantidad de invitados</i></p>
+        <div class="cantidad">
+          <% for (let i=1; i<=8; i++) { %>
+            <button type="button" onclick="seleccionarCantidad(<%= i %>, event)"><%= i %></button>
+          <% } %>
+        </div>
+        <!-- valor por defecto 1 -->
+        <input type="hidden" name="cantidad" id="cantidad" value="1" required>
+        <button type="submit" class="confirmar">Confirmar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("videoIntro");
+    video.addEventListener("ended", () => {
+      document.getElementById("introVideo").style.display = "none";
+    });
+
+    const eventoFecha = new Date("Dec 11, 2025 21:00:00").getTime();
+    setInterval(() => {
+      const ahora = new Date().getTime();
+      const diferencia = eventoFecha - ahora;
+      const dias = Math.floor(diferencia / (1000*60*60*24));
+      const horas = Math.floor((diferencia % (1000*60*60*24))/(1000*60*60));
+      const minutos = Math.floor((diferencia % (1000*60*60))/(1000*60));
+      const segundos = Math.floor((diferencia % (1000*60))/1000);
+      document.getElementById("countdown").innerHTML = diferencia>=0 ? `${dias}d ${horas}h ${minutos}m ${segundos}s` : "¡El gran día ha llegado!";
+    },1000);
+
+    function seleccionarCantidad(num, event){
+      document.getElementById("cantidad").value = num;
+      document.querySelectorAll(".cantidad button").forEach(btn=>btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    function validarFormulario(){
+      const cantidad = document.getElementById("cantidad").value;
+      if (!cantidad) {
+        alert("Por favor seleccioná la cantidad de invitados.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
